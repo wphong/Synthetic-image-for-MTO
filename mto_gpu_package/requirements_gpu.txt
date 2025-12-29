@@ -1,0 +1,29 @@
+# MTO-Realistic Pattern Generator Requirements - GPU Version
+
+# Core Requirements
+numpy>=1.20.0
+opencv-python>=4.5.0
+
+# GPU Acceleration (Required for GPU version)
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Optional (for Calibre workflow)
+gdspy>=1.6.0
+
+# Installation Instructions:
+# 
+# For GPU (CUDA 11.8):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+#
+# For GPU (CUDA 12.1):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#
+# For CPU only (no GPU acceleration):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#
+# Verify GPU:
+#   python -c "import torch; print(torch.cuda.is_available())"
+
+# Python version requirement:
+# Python >= 3.8

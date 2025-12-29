@@ -1,0 +1,142 @@
+================================================================================
+MTO-Realistic Pattern Generator - Installation Guide
+================================================================================
+
+📦 Package Contents:
+  - config.py                   : Central configuration
+  - mto_realistic_generator.py  : Main pattern generator (UPDATED with realistic patterns)
+  - dataset_builder.py          : Dataset builder (UPDATED with composite fix)
+  - deformation_engine.py       : Defect generator
+  - svrf_generator.py           : SVRF file generator (Calibre workflow)
+  - gds_generator.py            : GDS layout generator (Calibre workflow)
+  - calibre_workflow.py         : Calibre automation (Calibre workflow)
+  - README.md                   : Full documentation
+  - QUICKSTART.txt              : Quick start guide
+  - MTO_REALISTIC_GUIDE.md      : Original guide (reference)
+  - requirements.txt            : Python dependencies
+  - INSTALLATION.txt            : This file
+
+================================================================================
+🚀 Quick Installation
+================================================================================
+
+1. Extract the ZIP file:
+   unzip mto_realistic_generator.zip
+   cd mto_realistic_generator/
+
+2. Install dependencies:
+   pip install -r requirements.txt
+
+3. Test the installation:
+   python config.py
+
+4. Generate patterns:
+   python mto_realistic_generator.py --samples 2
+
+5. Create dataset:
+   python dataset_builder.py --input mto_patterns --output dataset --samples 2
+
+================================================================================
+📋 System Requirements
+================================================================================
+
+- Python >= 3.8
+- numpy >= 1.20.0
+- opencv-python >= 4.5.0
+- gdspy >= 1.6.0 (optional, for Calibre workflow only)
+
+Memory:
+  - Minimum: 4 GB RAM
+  - Recommended: 8 GB RAM (for 0.2 um/pixel)
+  - High resolution (0.05 um/pixel): 16 GB RAM
+
+Disk Space:
+  - ~100 MB for code
+  - ~1-5 GB for generated datasets (depending on samples)
+
+================================================================================
+🔧 Key Updates in This Version
+================================================================================
+
+1. ✅ Realistic Pattern Generation
+   - Irregular routing (not straight lines)
+   - Jogs and corners (staircase routing)
+   - Varying line widths
+   - Dense and sparse regions
+   - Via clustering (power vs signal)
+
+2. ✅ 4-Corner Composite Fix
+   - White cross spacing (20 pixels)
+   - Correct size calculation (532x532 @ 256 corner size)
+   - Default enabled
+
+3. ✅ Configurable Resolution
+   - 0.05 um/pixel: 14,400 x 14,400 pixels
+   - 0.1 um/pixel:  7,200 x 7,200 pixels
+   - 0.2 um/pixel:  3,600 x 3,600 pixels (recommended)
+   - 0.5 um/pixel:  1,440 x 1,440 pixels
+
+4. ✅ Real Die Coordinates
+   - Die size: 103.3 mm x 131.3 mm
+   - Shot size: 720 um x 720 um
+   - 4-corner coordinates from actual foundry spec
+
+================================================================================
+📝 Usage Examples
+================================================================================
+
+# Basic usage (recommended settings)
+python mto_realistic_generator.py --samples 5
+python dataset_builder.py --input mto_patterns --output dataset --samples 3
+
+# Fast test
+python mto_realistic_generator.py --samples 1 --resolution 0.5
+python dataset_builder.py --input mto_patterns --output dataset --samples 2
+
+# High quality
+python mto_realistic_generator.py --samples 10 --resolution 0.1
+python dataset_builder.py --input mto_patterns --output dataset --samples 5
+
+# Change resolution
+python mto_realistic_generator.py --resolution 0.1  # Higher resolution
+
+# Individual corners instead of composite
+python dataset_builder.py --input mto_patterns --output dataset --no-composite
+
+================================================================================
+📚 Documentation
+================================================================================
+
+For detailed documentation, see:
+  - README.md         : Complete guide
+  - QUICKSTART.txt    : 3-step quick start
+  - config.py         : All configuration options (with comments)
+
+For help:
+  python mto_realistic_generator.py --help
+  python dataset_builder.py --help
+
+================================================================================
+🐛 Troubleshooting
+================================================================================
+
+Q: "No module named 'cv2'"
+A: pip install opencv-python
+
+Q: Images are too small
+A: python mto_realistic_generator.py --resolution 0.1
+
+Q: Out of memory
+A: python mto_realistic_generator.py --resolution 0.5
+
+Q: No defects generated
+A: Use --samples 2 or higher (--samples 1 only creates clean images)
+
+Q: No composite images
+A: Fixed in this version! Default is composite enabled.
+
+================================================================================
+Last Updated: 2024-12-26
+Version: 2.1 (Realistic Patterns + Composite Fix)
+Status: Production Ready ✅
+================================================================================

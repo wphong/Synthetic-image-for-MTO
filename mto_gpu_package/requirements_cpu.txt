@@ -1,0 +1,11 @@
+# MTO-Realistic Pattern Generator Requirements
+
+# Required
+numpy>=1.20.0
+opencv-python>=4.5.0
+
+# Optional (for Calibre workflow)
+gdspy>=1.6.0
+
+# Python version
+# Python >= 3.8

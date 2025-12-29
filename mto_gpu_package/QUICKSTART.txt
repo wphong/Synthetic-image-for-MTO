@@ -1,0 +1,122 @@
+===============================================================================
+MTO-Realistic Pattern Generator - Quick Start Guide
+===============================================================================
+
+📦 포함된 파일들:
+
+1. 핵심 파일:
+   ✅ config.py                      - 중앙 설정 관리
+   ✅ mto_realistic_generator.py    - 메인 생성기
+   ✅ README.md                     - 상세 문서
+
+2. Calibre 워크플로우 (Optional):
+   - svrf_generator.py              - SVRF 생성
+   - gds_generator.py               - GDS 레이아웃 생성  
+   - calibre_workflow.py            - Calibre 실행
+
+3. Dataset 생성 (기존 파일):
+   - deformation_engine.py          - Defect 생성
+   - dataset_builder.py             - Dataset 구조화
+   - MTO_REALISTIC_GUIDE.md         - 기존 가이드
+
+===============================================================================
+🚀 바로 시작하기 (3단계):
+===============================================================================
+
+Step 1: 설정 확인
+-----------------
+python config.py
+
+→ Resolution, Die size, Scenarios 확인
+
+Step 2: Clean 이미지 생성  
+-----------------
+python mto_realistic_generator.py --samples 5
+
+→ 14 scenarios x 5 samples = 70 images
+→ 3600x3600 pixels per image (720um x 720um @ 0.2um/pixel)
+→ Output: mto_patterns/
+
+Step 3: Defect 추가 & Dataset 생성
+-----------------
+python dataset_builder.py \
+  --input mto_patterns/ \
+  --output mto_final_dataset \
+  --samples 3
+
+→ Clean + Defects + 4-corner composite
+→ Output: mto_final_dataset/
+
+===============================================================================
+⚙️ 설정 변경하기:
+===============================================================================
+
+Resolution 변경:
+  python mto_realistic_generator.py --resolution 0.1
+
+더 많은 샘플:
+  python mto_realistic_generator.py --samples 10
+
+도움말:
+  python mto_realistic_generator.py --help
+
+===============================================================================
+📊 생성되는 것:
+===============================================================================
+
+Clean images (70개):
+  mto_patterns/
+  ├── M1_MTO_sample00.png          (3600x3600, Red)
+  ├── M2_MTO_sample00.png          (3600x3600, Green)
+  ├── VIA1_STACK_sample00.png      (3600x3600, Red+Cyan+Green)
+  └── ...
+
+Final dataset:
+  mto_final_dataset/
+  ├── images/
+  │   ├── train/
+  │   │   ├── normal/              (Clean images)
+  │   │   └── defective/
+  │   │       ├── critical/        (Missing patterns)
+  │   │       ├── major/           (Bridging, necking)
+  │   │       └── minor/           (CD variation, LER)
+  │   ├── val/
+  │   └── test/
+  └── annotations/                 (JSON metadata)
+
+===============================================================================
+✅ 주요 설정값 (config.py):
+===============================================================================
+
+Die:            103.3 mm x 131.3 mm
+Shot size:      720 um x 720 um
+Resolution:     0.2 um/pixel  (변경 가능: 0.05, 0.1, 0.2, 0.5)
+Image size:     3600 x 3600 pixels
+Memory:         ~37 MB per shot
+Scenarios:      14 (M1, M2, M3, M4, M5, VIA1, VIA2, VIA3, VIA4, POLY, CONT)
+
+===============================================================================
+📚 더 자세한 정보:
+===============================================================================
+
+README.md                  - 전체 문서
+MTO_REALISTIC_GUIDE.md     - 기존 가이드 (참고용)
+config.py                  - 모든 설정 (주석 참고)
+
+===============================================================================
+❓ 문제 해결:
+===============================================================================
+
+Q: 이미지가 너무 작음
+A: python mto_realistic_generator.py --resolution 0.1
+
+Q: 메모리 부족
+A: python mto_realistic_generator.py --resolution 0.5
+
+Q: Missing pattern이 안 보임
+A: deformation_engine.py에서 missing_rate 증가
+
+===============================================================================
+Last Updated: 2024-12-24
+Status: Production Ready ✅
+===============================================================================
